@@ -2,79 +2,79 @@
   "ablation": [
     {
       "Configuration": "Motion-Only",
-      "recall": 0.9883333333333333,
-      "f1": 0.9908103592314118,
-      "roc_auc": 0.9994166666666666,
-      "fpr": 0.006666666666666667,
-      "tau_1": 0.21,
-      "tau_2": 0.43
+      "recall": 0.9916666666666667,
+      "f1": 0.9908409658617818,
+      "roc_auc": 0.9992722222222221,
+      "fpr": 0.01,
+      "tau_1": 0.1,
+      "tau_2": 0.35
     },
     {
       "Configuration": "Voice-Only",
-      "recall": 0.9466666666666667,
-      "f1": 0.9498327759197325,
-      "roc_auc": 0.9930236111111111,
-      "fpr": 0.04666666666666667,
-      "tau_1": 0.26,
-      "tau_2": 0.52
+      "recall": 0.9783333333333334,
+      "f1": 0.9506072874493927,
+      "roc_auc": 0.9944916666666667,
+      "fpr": 0.08,
+      "tau_1": 0.18,
+      "tau_2": 0.3
     },
     {
       "Configuration": "Voice + Motion",
-      "recall": 0.9983333333333333,
-      "f1": 0.9991659716430359,
-      "roc_auc": 0.9999944444444443,
-      "fpr": 0.0,
-      "tau_1": 0.22,
-      "tau_2": 0.44
+      "recall": 0.995,
+      "f1": 0.9958298582151793,
+      "roc_auc": 0.9999499999999999,
+      "fpr": 0.0033333333333333335,
+      "tau_1": 0.1,
+      "tau_2": 0.48
     },
     {
       "Configuration": "Three-Signal Fusion",
-      "recall": 0.9983333333333333,
-      "f1": 0.9983333333333333,
-      "roc_auc": 0.9999972222222222,
-      "fpr": 0.0016666666666666668,
-      "tau_1": 0.18,
-      "tau_2": 0.37
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "tau_1": 0.1,
+      "tau_2": 0.3
     },
     {
       "Configuration": "Four-Signal SafeSense",
-      "recall": 0.9983333333333333,
-      "f1": 0.9991659716430359,
-      "roc_auc": 1.0,
-      "fpr": 0.0,
-      "tau_1": 0.15,
-      "tau_2": 0.3
+      "recall": 0.9916666666666667,
+      "f1": 0.9924937447873228,
+      "roc_auc": 0.9998138888888889,
+      "fpr": 0.006666666666666667,
+      "tau_1": 0.1,
+      "tau_2": 0.47
     }
   ],
   "confounding_fpr": [
     {
       "Configuration": "Motion-Only",
-      "gym": 0.0,
-      "concert": 0.02,
-      "sports": 0.01,
+      "gym": 0.01,
+      "concert": 0.0,
+      "sports": 0.02,
       "amusement_ride": 0.0,
-      "commute": 0.01
+      "commute": 0.03
     },
     {
       "Configuration": "Voice-Only",
-      "gym": 0.02,
-      "concert": 0.01,
-      "sports": 0.25,
-      "amusement_ride": 0.0,
+      "gym": 0.06,
+      "concert": 0.04,
+      "sports": 0.34,
+      "amusement_ride": 0.04,
       "commute": 0.0
     },
     {
       "Configuration": "Voice + Motion",
       "gym": 0.0,
       "concert": 0.0,
-      "sports": 0.0,
+      "sports": 0.02,
       "amusement_ride": 0.0,
       "commute": 0.0
     },
     {
       "Configuration": "Three-Signal Fusion",
       "gym": 0.0,
-      "concert": 0.01,
+      "concert": 0.0,
       "sports": 0.0,
       "amusement_ride": 0.0,
       "commute": 0.0
@@ -82,23 +82,23 @@
     {
       "Configuration": "Four-Signal SafeSense",
       "gym": 0.0,
-      "concert": 0.0,
-      "sports": 0.0,
+      "concert": 0.02,
+      "sports": 0.02,
       "amusement_ride": 0.0,
       "commute": 0.0
     }
   ],
   "gps_dropout": {
-    "recall": 0.9983333333333333,
-    "f1": 0.9991659716430359,
-    "roc_auc": 1.0,
-    "fpr": 0.0,
-    "tau_1": 0.15,
-    "tau_2": 0.3
+    "recall": 0.865,
+    "f1": 0.9267857142857143,
+    "roc_auc": 0.9976,
+    "fpr": 0.0016666666666666668,
+    "tau_1": 0.1,
+    "tau_2": 0.47
   },
   "latency_ms": {
-    "mean": 0.286,
-    "p95": 0.57
+    "mean": 0.634,
+    "p95": 1.204
   },
   "dtn": {
     "delivery_ratio": 1.0,
@@ -106,9 +106,9 @@
     "duplicate_suppression_rate": 0.3122
   },
   "shap_share_pct": {
-    "Voice": 0.0,
-    "Motion": 0.0,
-    "Location": 0.0,
-    "Interaction": 100.0
+    "Voice": 0.9,
+    "Motion": 12.6,
+    "Location": 27.1,
+    "Interaction": 59.4
   }
 }

@@ -62,35 +62,40 @@ def generate_window(rng: np.random.Generator, scenario: str) -> dict[str, np.nda
         d = _clip01(0.08 + noise(0.06))
         u = _clip01(0.12 + noise(0.08))
     elif scenario == "confound_gym":
-        # High repetitive motion, moderate voice, normal location, responsive user
+        # High repetitive motion, moderate voice, normal location, often phone in pocket (high u)
         v = _clip01(0.22 + noise(0.12))
         m = _clip01(0.65 + 0.20 * np.sin(10 * t) + noise(0.12))
         d = _clip01(0.10 + noise(0.06))
-        u = _clip01(0.18 + noise(0.10))
+        u_base = 0.70 if rng.random() < 0.45 else 0.18
+        u = _clip01(u_base + noise(0.12))
     elif scenario == "confound_concert":
-        # High acoustic energy, moderate motion, familiar/expected venue, responsive
+        # High acoustic energy, moderate motion, familiar/expected venue, often phone in pocket
         v = _clip01(0.70 + 0.15 * np.sin(8 * t) + noise(0.12))
         m = _clip01(0.38 + 0.15 * np.cos(6 * t) + noise(0.12))
         d = _clip01(0.16 + noise(0.08))
-        u = _clip01(0.20 + noise(0.10))
+        u_base = 0.68 if rng.random() < 0.45 else 0.20
+        u = _clip01(u_base + noise(0.12))
     elif scenario == "confound_sports":
-        # High voice + high motion bursts, normal venue, responsive
+        # High voice + high motion bursts, normal venue, often phone in bag/pocket
         v = _clip01(0.65 + 0.20 * np.sin(7 * t) + noise(0.12))
         m = _clip01(0.60 + 0.20 * np.cos(9 * t) + noise(0.12))
         d = _clip01(0.14 + noise(0.08))
-        u = _clip01(0.18 + noise(0.10))
+        u_base = 0.72 if rng.random() < 0.45 else 0.18
+        u = _clip01(u_base + noise(0.12))
     elif scenario == "confound_amusement_ride":
-        # High motion + high screams + temporary spatial displacement, but user responds/active
+        # High motion + high screams + temporary spatial displacement, often hands-free (high u)
         v = _clip01(0.70 + 0.15 * np.sin(9 * t) + noise(0.12))
         m = _clip01(0.72 + 0.15 * np.cos(11 * t) + noise(0.12))
         d = _clip01(0.38 + 0.20 * np.sin(4 * t) + noise(0.10))
-        u = _clip01(0.16 + noise(0.10))
+        u_base = 0.65 if rng.random() < 0.40 else 0.16
+        u = _clip01(u_base + noise(0.12))
     elif scenario == "confound_commute":
-        # Occasional motion/location bumps, low voice, responsive
+        # Occasional motion/location bumps, low voice, sometimes phone unattended
         v = _clip01(0.16 + noise(0.10))
         m = _clip01(0.30 + 0.25 * np.exp(-((t - 0.5) ** 2) / 0.03) + noise(0.10))
         d = _clip01(0.28 + 0.15 * t + noise(0.08))
-        u = _clip01(0.14 + noise(0.08))
+        u_base = 0.65 if rng.random() < 0.35 else 0.14
+        u = _clip01(u_base + noise(0.10))
     else:
         raise ValueError(f"Unknown scenario: {scenario}")
 
